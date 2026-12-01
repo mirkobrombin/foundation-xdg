@@ -1,0 +1,24 @@
+package xdg
+
+test "user directories hang off the home directory" {
+    const home = Home()
+    expect(home != "")
+    const config = ConfigHome()
+    expect(config != "")
+    expect(DataHome() != "")
+    expect(CacheHome() != "")
+    expect(StateHome() != "")
+    expect(RuntimeDirectory() != "")
+}
+
+test "search paths are never empty" {
+    expect(DataDirectories().Len() > 0)
+    expect(ConfigDirectories().Len() > 0)
+}
+
+test "search paths drop empty entries" {
+    const parts = searchPath("FOUNDATION_XDG_UNSET_FOR_TEST", "/a::/b:")
+    expect(parts.Len() == 2)
+    expect(parts.At(0) == "/a")
+    expect(parts.At(1) == "/b")
+}

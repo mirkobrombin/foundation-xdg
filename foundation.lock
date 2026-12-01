@@ -1,0 +1,12 @@
+format foundation.lock/v1
+root xdg 0.1.0
+target linux
+package linux 0.1.47 sha256:fbf467601626a819371e03d23f59be8d6836ff32996c0eed88f699c1cb352395 registry foundation
+package texts 0.1.11 sha256:36f1c584ea5de8916fb27bbce75008cee578de54d549edb7df45d86cdd6102ea registry foundation
+package users 0.1.1 sha256:a858f816921036aaddb9c92054aef5f2d11e10126f7e0a249e7db9079697a44d registry foundation
+edge linux texts
+edge users linux
+edge users texts
+edge xdg linux
+edge xdg texts
+edge xdg users
